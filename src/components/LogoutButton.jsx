@@ -1,0 +1,62 @@
+import React from 'react';
+import { LogOut } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { playClickSound } from '../utils/sound';
+
+const LogoutButton = () => {
+    const { colors, isDarkMode } = useTheme();
+
+    const handleLogout = () => {
+        playClickSound();
+        if (window.confirm('Are you sure you want to logout?')) {
+            // Placeholder for actual logout logic
+            alert('Logged out successfully');
+            // In a real app, you would clear tokens and redirect here
+            // window.location.href = '/login';
+        }
+    };
+
+    const styles = {
+        button: {
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '8px 16px',
+            backgroundColor: colors.cardBackground,
+            border: `1px solid ${colors.border}`,
+            borderRadius: '8px',
+            color: colors.textPrimary,
+            cursor: 'pointer',
+            fontSize: '14px',
+            fontWeight: '500',
+            transition: 'all 0.2s ease',
+            outline: 'none',
+        },
+        icon: {
+            width: '18px',
+            height: '18px',
+        }
+    };
+
+    return (
+        <button
+            style={styles.button}
+            onClick={handleLogout}
+            onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = colors.hover;
+                e.currentTarget.style.borderColor = colors.primary;
+                e.currentTarget.style.color = colors.primary;
+            }}
+            onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = colors.cardBackground;
+                e.currentTarget.style.borderColor = colors.border;
+                e.currentTarget.style.color = colors.textPrimary;
+            }}
+        >
+            <LogOut style={styles.icon} />
+            Logout
+        </button>
+    );
+};
+
+export default LogoutButton;
